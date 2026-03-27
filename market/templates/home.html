@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Flask Market — Home
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="jumbotron" style="background-color: #2e2e2e; color: white;">
+        <h1 class="display-4">Welcome to Flask Market!</h1>
+        <p class="lead">
+            A simple online marketplace where you can buy and sell items using your account balance.
+        </p>
+        <hr class="my-4" style="border-color: #555;">
+        <p>
+            Browse the market to find items listed by other users — when you purchase one, the price is deducted
+            from your balance and the item becomes yours. Changed your mind? Sell any item you own back to the
+            market and get a full refund, instantly.
+        </p>
+        <p class="mb-4">
+            It's that simple: register, browse, buy, and sell.
+        </p>
+        {% if current_user.is_authenticated %}
+            <a class="btn btn-success btn-lg" href="{{ url_for('market_page') }}" role="button">Browse the Market</a>
+        {% else %}
+            <a class="btn btn-success btn-lg" href="{{ url_for('register_page') }}" role="button">Get Started</a>
+            <a class="btn btn-outline-light btn-lg ml-2" href="{{ url_for('login_page') }}" role="button">Sign In</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
