@@ -48,7 +48,7 @@ FlaskMarket/
 
 **1. Clone the repository**
 ```bash
-git clone https://github.com/your-username/FlaskMarket.git
+git clone https://github.com/Longskyler2/FlaskMarket.git
 cd FlaskMarket
 ```
 
